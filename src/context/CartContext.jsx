@@ -7,7 +7,7 @@ export const useCart = () => useContext(CartContext);
 export const CartProvider = ({ children }) => {
     const [cart, setCart] = useState([]);
     const [isCartOpen, setIsCartOpen] = useState(false);
-    const [previewImage, setPreviewImage] = useState(null);
+    const [selectedProduct, setSelectedProduct] = useState(null);
 
     const addToCart = (product) => {
         setCart((prevCart) => {
@@ -72,8 +72,8 @@ export const CartProvider = ({ children }) => {
             updateQuantity,
             isCartOpen,
             setIsCartOpen,
-            previewImage,
-            setPreviewImage,
+            selectedProduct,
+            setSelectedProduct,
             checkoutToWhatsApp
         }}>
             {children}

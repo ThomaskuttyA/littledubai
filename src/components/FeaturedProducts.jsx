@@ -3,29 +3,61 @@ import { ShoppingCart, Heart } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 
 const products = [
-    { id: 1, name: 'Royal Gold Chronograph', price: 'AED 4,500', image: 'https://images.unsplash.com/photo-1617114919297-3c8ddb01f599?q=80&w=1974' },
-    { id: 2, name: 'Diamond Solitaire Pendent', price: 'AED 8,200', image: 'https://images.unsplash.com/photo-1594913217326-8798e27c1977?q=80&w=1935' },
-    { id: 3, name: 'Amber Oud Edition', price: 'AED 1,200', image: 'https://images.unsplash.com/photo-1590736704728-f4730bb30770?q=80&w=1948' },
-    { id: 4, name: 'Velvet Evening Clutch', price: 'AED 2,800', image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=2070' },
+    {
+        id: 1,
+        name: 'Prime Elite Sneaker',
+        price: 'AED 850',
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070',
+        description: 'Elite performance meets street style. Features dual-density cushioning and breathable mesh.',
+        sizes: ['40', '41', '42', '43', '44', '45'],
+        colors: ['Red/Black', 'White/Blue']
+    },
+    {
+        id: 2,
+        name: 'Oxford Classic Leather',
+        price: 'AED 1,200',
+        image: 'https://images.unsplash.com/photo-1614252235316-8c857738b5f2?q=80&w=1930',
+        description: 'Handcrafted Italian leather oxfords. The pinnacle of formal sophistication.',
+        sizes: ['39', '40', '41', '42', '43', '44'],
+        colors: ['Bespoke Brown', 'Midnight Black']
+    },
+    {
+        id: 3,
+        name: 'Vanguard Urban Runner',
+        price: 'AED 650',
+        image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1898',
+        description: 'Lightweight design for the modern metropolitan. Responsive energy return in every step.',
+        sizes: ['38', '39', '40', '41', '42', '43', '44'],
+        colors: ['Solar Yellow', 'Phantom Grey']
+    },
+    {
+        id: 4,
+        name: 'Azure Suede Loafers',
+        price: 'AED 950',
+        image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?q=80&w=2069',
+        description: 'Premium azure suede with a minimalist silhouette. Perfect for casual elegance.',
+        sizes: ['40', '41', '42', '43', '44', '45'],
+        colors: ['Azure Blue', 'Sand Beige']
+    },
 ]
 
 const FeaturedProducts = () => {
-    const { addToCart, setPreviewImage } = useCart();
+    const { addToCart, setSelectedProduct } = useCart();
 
     return (
         <section className="section-padding" id="shop">
             <div className="container">
                 <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-                    <h2 className="font-serif" style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Featured Selection</h2>
-                    <p style={{ color: 'var(--text-muted)' }}>Curated pieces from our latest collection</p>
+                    <h2 className="font-serif" style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Premium Footwear</h2>
+                    <p style={{ color: 'var(--text-muted)' }}>Meticulously crafted for style and comfort</p>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
                     {products.map((product) => (
-                        <div key={product.id} className="product-card" style={{ background: 'var(--bg-card)', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div key={product.id} className="product-card" style={{ background: 'var(--bg-card)', borderRadius: '8px', overflow: 'hidden', transition: 'transform 0.3s ease' }}>
                             <div
-                                style={{ height: '320px', position: 'relative', background: '#000', cursor: 'zoom-in' }}
-                                onClick={() => setPreviewImage(product.image)}
+                                style={{ height: '350px', position: 'relative', background: '#000', cursor: 'pointer' }}
+                                onClick={() => setSelectedProduct(product)}
                             >
                                 <img src={product.image} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                 <div className="product-overlay" style={{
@@ -34,7 +66,7 @@ const FeaturedProducts = () => {
                                     left: 0,
                                     width: '100%',
                                     height: '100%',
-                                    background: 'rgba(0,0,0,0.4)',
+                                    background: 'rgba(0,0,0,0.3)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -44,22 +76,25 @@ const FeaturedProducts = () => {
                                 }}>
                                     <button
                                         className="icon-btn"
-                                        onClick={() => addToCart(product)}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setSelectedProduct(product);
+                                        }}
                                     >
                                         <ShoppingCart size={20} />
                                     </button>
-                                    <button className="icon-btn"><Heart size={20} /></button>
+                                    <button className="icon-btn" onClick={(e) => e.stopPropagation()}><Heart size={20} /></button>
                                 </div>
                             </div>
                             <div style={{ padding: '1.5rem', textAlign: 'center' }}>
-                                <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>{product.name}</h3>
-                                <p style={{ color: 'var(--primary)', fontWeight: '600' }}>{product.price}</p>
+                                <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', fontWeight: '500' }}>{product.name}</h3>
+                                <p style={{ color: 'var(--primary)', fontWeight: '600', fontSize: '1.2rem' }}>{product.price}</p>
                                 <button
                                     className="gold-button"
-                                    style={{ width: '100%', marginTop: '1rem', padding: '0.5rem', fontSize: '0.85rem' }}
-                                    onClick={() => addToCart(product)}
+                                    style={{ width: '100%', marginTop: '1.25rem', padding: '0.75rem', fontSize: '0.85rem', borderRadius: '4px' }}
+                                    onClick={() => setSelectedProduct(product)}
                                 >
-                                    Add to Cart
+                                    View Details
                                 </button>
                             </div>
                         </div>

@@ -5,7 +5,7 @@ import CategoryShowcase from './components/CategoryShowcase'
 import FeaturedProducts from './components/FeaturedProducts'
 import Footer from './components/Footer'
 import CartDrawer from './components/CartDrawer'
-import ImageModal from './components/ImageModal'
+import ProductDetailsModal from './components/ProductDetailsModal'
 import './index.css'
 
 function App() {
@@ -19,7 +19,7 @@ function App() {
       </main>
       <Footer />
       <CartDrawer />
-      <ImageModal />
+      <ProductDetailsModal />
     </div>
   )
 }
